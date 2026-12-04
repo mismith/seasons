@@ -115,7 +115,7 @@ export const Home = React.createClass({
 export function HomeRedirect(nextState, replace, callback) {
   firebase.auth().onAuthStateChanged(me => {
     if (me) {
-      firebase.database().ref('seasons').limitToLast(1).once('child_added')
+      firebase.ref('seasons').limitToLast(1).once('child_added')
         .then(snap => snap.key)
         .then(latestSeasonId => {
           replace(`/season/${latestSeasonId}`);

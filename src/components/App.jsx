@@ -99,7 +99,7 @@ export default React.createClass({
         this.bindGlobalData();
         this.bindPageData();
 
-        firebase.database().ref('users/' + me.uid).update(me.providerData[0]);
+        firebase.ref('users/' + me.uid).update(me.providerData[0]);
       } else {
         this.unbindGlobalData();
         this.unbindPageData();
@@ -250,19 +250,19 @@ export default React.createClass({
     let ref = undefined;
     switch(name) {
       case 'season':
-        ref = firebase.database().ref('seasons/' + this.props.params.seasonId);
+        ref = firebase.ref('seasons/' + this.props.params.seasonId);
         break;
       case 'events':
-        ref = firebase.database().ref('seasons:events/' + this.props.params.seasonId);
+        ref = firebase.ref('seasons:events/' + this.props.params.seasonId);
         break;
       case 'event':
-        ref = firebase.database().ref('seasons:events/' + this.props.params.seasonId + '/' + this.props.params.eventId);
+        ref = firebase.ref('seasons:events/' + this.props.params.seasonId + '/' + this.props.params.eventId);
         break;
       case 'seat':
-        ref = firebase.database().ref('seasons/' + this.props.params.seasonId + '/seats/' + this.props.params.seatId);
+        ref = firebase.ref('seasons/' + this.props.params.seasonId + '/seats/' + this.props.params.seatId);
         break;
       case 'attendee':
-        ref = firebase.database().ref('seasons/' + this.props.params.seasonId + '/attendees/' + this.props.params.attendeeId);
+        ref = firebase.ref('seasons/' + this.props.params.seasonId + '/attendees/' + this.props.params.attendeeId);
         break;
       default:
         // ignore
