@@ -11,3 +11,8 @@
 - The legacy NHL HTML scraper returned `Parse Error`. Its replacement uses the NHL JSON feed and preserves the `{datetime, opponent}` schedule-import format and Calgary home-game filtering.
 - Keep the source project/domain until real Facebook sign-in, existing records, editing, and schedule import pass live checks.
 - Never commit provider secrets, user exports, or private archive files.
+
+## Retirement completed
+
+- Owner Facebook login, existing events, reversible notes editing and schedule import passed; the original `seasons-d6de7` project is retired.
+- Earlier pre-retirement gates above have been completed. Deploy only the consolidated site in `firebase-mismith`. Public Facebook App Review remains deferred; owner/admin use is verified.
