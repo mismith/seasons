@@ -257,7 +257,10 @@ export const SeasonInfo = React.createClass({
     return this.props.handleChanges('season', this.season, true)
       .then(ref => browserHistory.push(`/season/${ref.key}/edit`))
       .then(() => fetch('/api/v1/scrapeEvents'))
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) throw new Error('Could not import the season schedule');
+        return res.json();
+      })
       .then(events => this.props.handleChanges('events', events))
       .then(() => {
         this.setState({

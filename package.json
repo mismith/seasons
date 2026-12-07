@@ -10,8 +10,8 @@
     "url": "https://github.com/mismith/seasons"
   },
   "scripts": {
-    "build-css": "node-sass src/ -o src/ --output-style compressed",
-    "watch-css": "npm run build-css && node-sass src/ -o src/ --watch --output-style compressed",
+    "build-css": "sass src:src --style=compressed --no-source-map",
+    "watch-css": "sass src:src --style=compressed --no-source-map --watch",
     "start": "npm run watch-css & react-scripts start",
     "dev": "yarn run start",
     "build": "npm run build-css && react-scripts build",
@@ -25,10 +25,9 @@
     "react-scripts": "^2.1.8"
   },
   "dependencies": {
-    "firebase": "^3.9.0",
+    "firebase": "8.10.1",
     "material-ui": "^0.15.4",
     "moment": "^2.17.1",
-    "node-sass": "^4.13.1",
     "react": "^15.4.2",
     "react-dom": "^15.4.2",
     "react-helmet": "^5.2.0",
@@ -37,12 +36,16 @@
     "react-router": "^2.8.1",
     "react-swipeable-views": "^0.13.1",
     "react-tap-event-plugin": "^2.0.1",
-    "reactfire": "^1.0.0"
+    "reactfire": "^1.0.0",
+    "sass": "1.32.13"
   },
   "browserslist": [
     ">0.2%",
     "not dead",
     "not ie <= 11",
     "not op_mini all"
-  ]
+  ],
+  "engines": {
+    "node": "22"
+  }
 }

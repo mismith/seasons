@@ -1,16 +1,21 @@
-const firebase = require('firebase');
+import firebase from 'firebase/app';
+import 'firebase/auth';
+import 'firebase/database';
 
 firebase.initializeApp({
-  apiKey: "AIzaSyB9ZedTL4kWLogLr0IT5FandZJGmDHCjT8",
-  authDomain: "seasons-d6de7.firebaseapp.com",
-  databaseURL: "https://seasons-d6de7.firebaseio.com",
-  // storageBucket: "seasons-d6de7.appspot.com",
-  // messagingSenderId: "652680972740",
+  apiKey: 'AIzaSyBS0BG6UMr_sfYHr0-CjCcKxMKwcOcCJKw',
+  authDomain: window.location.hostname === 'localhost' ? 'mismith-seasons.web.app' : window.location.hostname,
+  databaseURL: 'https://mismith.firebaseio.com',
+  projectId: 'firebase-mismith',
 });
+firebase.auth().tenantId = 'seasons-jye36';
+const appRef = path => firebase.database().ref('seasons').child(path);
+
 export default {
   ...firebase,
 
   // helpers
+  ref: appRef,
   login() {
     return firebase.auth().signInWithRedirect(new firebase.auth.FacebookAuthProvider());
   },
@@ -29,7 +34,7 @@ export default {
   },
 
   sync(context, name, ...path) {
-    const ref = firebase.database().ref(path.join('/'));
+    const ref = appRef(path.join('/'));
     context.bindAsObject(ref, name);
     ref.once('value', () => context.setState({[name + 'Loaded']: true}));
   },
@@ -43,7 +48,7 @@ export default {
   },
 
   key() {
-    return firebase.database().ref().push().key;
+    return firebase.database().ref('seasons').push().key;
   },
 
   toArray(obj) {
